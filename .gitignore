@@ -1,0 +1,4 @@
+bin/
+*.class
+Data/expenses.txt
+.env
