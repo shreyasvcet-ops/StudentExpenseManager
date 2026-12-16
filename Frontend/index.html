@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Expense Manager — College Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Application Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo-icon">🎓</div>
+                <div>
+                    <h1>Student Expense Manager</h1>
+                    <p class="subtitle">Your Campus Finances, Simplified</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <button type="button" class="btn-demo-action" id="loadDemoBtn" title="Load sample college transactions">
+                    📥 Load Demo Data
+                </button>
+            </div>
+        </header>
+
+        <!-- Smart Campus Budgeting Banner -->
+        <section class="demo-accent-banner" id="demoBanner">
+            <div class="banner-content">
+                <span class="banner-icon">💡</span>
+                <span class="banner-text">
+                    <strong>Smart Campus Budgeting:</strong> Track your monthly college allowance, textbooks, and daily canteen expenses in one place.
+                </span>
+            </div>
+        </section>
+
+        <!-- Dashboard Summary Cards Section -->
+        <section class="dashboard-grid">
+            <div class="card stat-card income-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-info">
+                    <span class="stat-label">Total Income</span>
+                    <h2 class="stat-value" id="totalIncome">₹0.00</h2>
+                </div>
+            </div>
+
+            <div class="card stat-card expense-card">
+                <div class="stat-icon">💸</div>
+                <div class="stat-info">
+                    <span class="stat-label">Total Expenses</span>
+                    <h2 class="stat-value" id="totalExpense">₹0.00</h2>
+                </div>
+            </div>
+
+            <div class="card stat-card balance-card">
+                <div class="stat-icon">⚖️</div>
+                <div class="stat-info">
+                    <span class="stat-label">Remaining Balance</span>
+                    <h2 class="stat-value" id="remainingBalance">₹0.00</h2>
+                </div>
+            </div>
+
+            <div class="card stat-card count-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <span class="stat-label">Total Transactions</span>
+                    <h2 class="stat-value" id="transactionCount">0</h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content: Forms (Left) & Transactions Table (Right) -->
+        <main class="main-content-layout">
+            <!-- Left Column: Forms -->
+            <div class="form-column">
+                <!-- Card 1: Add Transaction Form -->
+                <section class="card form-card">
+                    <div class="card-header">
+                        <h3>➕ Add Transaction</h3>
+                        <p class="card-subtitle">Record daily college allowances or expenses</p>
+                    </div>
+
+                    <!-- Feedback message box for validation -->
+                    <div id="formAlert" class="alert-box hidden"></div>
+
+                    <form id="transactionForm" novalidate>
+                        <div class="form-group">
+                            <label for="title">Transaction Title <span class="required">*</span></label>
+                            <input type="text" id="title" placeholder="e.g. Canteen Lunch, Semester Books" required>
+                            <small class="hint">Give a brief name for the transaction</small>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label for="amount">Amount (₹) <span class="required">*</span></label>
+                                <input type="number" id="amount" placeholder="0.00" min="0.01" step="0.01" required>
+                            </div>
+
+                            <div class="form-group flex-1">
+                                <label for="type">Type <span class="required">*</span></label>
+                                <select id="type" required>
+                                    <option value="Expense" selected>Expense</option>
+                                    <option value="Income">Income</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label for="category">Category</label>
+                                <select id="category">
+                                    <option value="Food & Canteen">Food & Canteen</option>
+                                    <option value="Books & Supplies">Books & Supplies</option>
+                                    <option value="Hostel & Rent">Hostel & Rent</option>
+                                    <option value="Transport">Transport</option>
+                                    <option value="College Fees">College Fees</option>
+                                    <option value="Pocket Money">Pocket Money</option>
+                                    <option value="Entertainment">Entertainment</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group flex-1">
+                                <label for="date">Date <span class="required">*</span></label>
+                                <input type="date" id="date" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            <span>Save Transaction</span>
+                        </button>
+                    </form>
+                </section>
+            </div>
+
+            <!-- Right Column: Transactions Table -->
+            <div class="table-column">
+                <section class="card table-card">
+                    <div class="table-header-bar">
+                        <div>
+                            <h3>Transaction Records</h3>
+                            <p class="card-subtitle"> </p>
+                        </div>
+                        <div class="filter-controls">
+                            <button type="button" class="filter-btn active" data-filter="all">All</button>
+                            <button type="button" class="filter-btn" data-filter="Income">Income</button>
+                            <button type="button" class="filter-btn" data-filter="Expense">Expense</button>
+                        </div>
+                    </div>
+
+                    <!-- Transactions Table -->
+                    <div class="table-responsive">
+                        <table class="data-table" id="transactionTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Title</th>
+                                    <th>Amount</th>
+                                    <th>Type</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionTableBody">
+                                <!-- Populated dynamically by JavaScript -->
+                            </tbody>
+                        </table>
+
+                        <!-- Empty State Message -->
+                        <div id="emptyState" class="empty-state hidden">
+                            <div class="empty-icon">📂</div>
+                            <h4>No transactions recorded yet</h4>
+                            <p>Fill in the form on the left to add your first college expense or income.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Toast Notification for Animation & User Feedback -->
+        <div id="toastNotification" class="toast hidden"></div>
+    </div>
+
+    <!-- Vanilla JavaScript script -->
+    <script src="script.js"></script>
+</body>
+</html>
